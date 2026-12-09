@@ -23,8 +23,7 @@ input,textarea,select{width:100%;min-height:44px;font-size:17px;padding:10px 12p
 #cloud{font-size:13px;color:var(--mut);white-space:nowrap}
 #top{background:var(--red);color:#fff;border-radius:16px;padding:12px 16px 14px}
 #top .lab{font-size:15px;opacity:.9;display:flex;justify-content:space-between}
-#top .hi{font-size:clamp(40px,12vw,58px);font-weight:800;line-height:1.05;letter-spacing:-.5px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}#top .hi span{font-size:22px;font-weight:700;letter-spacing:0}
-#top .sub{font-size:16px;opacity:.95}
+#top .col{display:grid;grid-template-columns:auto auto 1fr;column-gap:10px;align-items:baseline;justify-content:start;width:fit-content;max-width:100%}#top .col span{font-size:20px;font-weight:600}#top .col b{text-align:right;font-size:clamp(26px,8vw,34px);font-weight:700;line-height:1.2}#top .col i{grid-column:1/-1;border-top:2px solid #fff;margin:4px 0 2px}#top .col .k{font-size:24px;font-weight:800}#top .col b.h{font-size:clamp(42px,13vw,60px);font-weight:800;letter-spacing:-.5px;line-height:1.1}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
 .row{display:flex;gap:8px;align-items:center}
 .lbl{font-size:15px;color:var(--mut);margin:0 0 4px}
@@ -156,10 +155,11 @@ function fix(){if(!S.areas.length)S.areas.push({id:uid(),name:'工區1',known:[]
 /* ---------- 畫面 ---------- */
 function render(){const a=area();$('rtBtn').textContent=a.name+'　'+md(day)+(day===ymd(Date.now())?'':'（非今天）');renderTop();renderEntry();renderList();}
 function renderTop(){const rt=cur(),c=rt?compute(rt,known()):{HI:null,st:0,rows:[]},T=$('top');
-  if(pend){T.innerHTML='<div class="lab"><span>第 '+(c.st+1)+' 站</span></div><div class="hi"><span>機器高</span>—</div><div class="sub">高程 '+f3(pend.elev)+' ＋ 尺高 ？</div>';return;}
-  if(c.HI==null){T.innerHTML='<div class="lab"><span>還沒架站</span></div><div class="hi"><span>機器高</span>—</div><div class="sub">先選後視的點</div>';return;}
+  const col=(st,a,b,h)=>'<div class="lab">'+st+'</div><div class="col"><span>高程</span><span></span><b>'+a+'</b><span>尺高</span><span>＋</span><b>'+b+'</b><i></i><span class="k">機器高</span><span></span><b class="h">'+h+'</b></div>';
+  if(pend){T.innerHTML=col('第 '+(c.st+1)+' 站',f3(pend.elev),'？','—');return;}
+  if(c.HI==null){T.innerHTML=col('還沒架站，先選後視的點','—','—','—');return;}
   const bs=[...c.rows].reverse().find(r=>r.kind==='BS');
-  T.innerHTML='<div class="lab"><span>第 '+c.st+' 站</span></div><div class="hi"><span>機器高</span>'+f3(c.HI)+'</div><div class="sub">高程 '+f3(bs.base)+' ＋ 尺高 '+f3(bs.v)+'</div>';}
+  T.innerHTML=col('第 '+c.st+' 站',f3(bs.base),f3(bs.v),f3(c.HI));}
 
 function renderEntry(){const rt=cur(),c=rt?compute(rt,known()):{HI:null,rows:[],st:0},E=$('entry');
   if(!pend&&(picking||c.HI==null)){renderPicker(c);return;}
