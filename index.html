@@ -28,6 +28,7 @@ input,textarea,select{width:100%;min-height:44px;font-size:17px;padding:10px 12p
 #top .lab{font-size:13px;opacity:.95;display:flex;justify-content:space-between;align-items:center;padding:0 8px;min-height:22px}
 #top .r{display:grid;grid-template-columns:4.2em 1.4em 1fr;align-items:baseline;font-size:19px;line-height:1.4;padding:0 8px;border-radius:7px;font-weight:600}
 #top .r b{text-align:right;font-weight:700}
+#top hr{border:0;border-top:2px solid #e4e4e4;margin:2px 8px 3px}
 #top .hi{background:#2b2f38;color:#ffcf33;font-weight:800;font-family:"Songti TC","Noto Serif TC","PMingLiU",serif}#top .hi b{font-weight:800}
 #top .res{color:#5fe08c;font-weight:800}#top .res b{font-weight:800}
 #pv .cl{font-size:13px;font-weight:700;background:#fff;color:#c01d16;border-radius:6px;padding:0 6px}#pv .cl.g{color:#08743a}
@@ -178,7 +179,7 @@ function renderDock(){const rt=cur(),c=calc(),T=$('top'),E=$('entry');
   if(!pend&&c.HI==null){T.style.display='none';E.innerHTML='<button class="start" id="st1">選後視點，開始測</button>';$('st1').onclick=pickSheet;return;}
   T.style.display='';const bs=[...c.rows].reverse().find(r=>r.kind==='BS');
   const row=(c,l,sg,id,v)=>'<div class="r'+(c?' '+c:'')+'"><span>'+l+'</span><span>'+sg+'</span><b'+(id?' id="'+id+'"':'')+'>'+v+'</b></div>';
-  T.innerHTML='<div class="lab"><span>第 '+(pend?c.st+1:c.st)+' 站</span><span id="pv"></span></div>'+row('','高程','','',f3(pend?pend.elev:bs.base))+row('','尺高','＋','tv',pend?'？':f3(bs.v))+row('hi','機器高','＝','th',pend?'—':f3(c.HI))+row('','讀尺','−','rv','？')+row('res','高程','＝','re','—');
+  T.innerHTML='<div class="lab"><span>第 '+(pend?c.st+1:c.st)+' 站</span><span id="pv"></span></div>'+row('','高程','','',f3(pend?pend.elev:bs.base))+row('','尺高','＋','tv',pend?'？':f3(bs.v))+'<hr>'+row('hi','機器高','','th',pend?'—':f3(c.HI))+row('','讀尺','−','rv','？')+'<hr>'+row('res','高程','','re','—');
   E.innerHTML='<div id="msgs"></div><div class="inrow">'+(pend?'':'<label class="bx"><span>高程</span><input id="e" inputmode="decimal" autocomplete="off" placeholder="—" enterkeyhint="done"></label>')+'<label class="bx"><span>'+(pend?'後視讀尺':'讀尺')+'</span><input id="v" inputmode="decimal" autocomplete="off" placeholder="0.000" enterkeyhint="done"></label><button id="sv">存</button></div>'+
    '<div class="tools">'+(pend?'<button id="bk">重選後視點</button>':'<button id="chg">換站</button><button id="clo">'+(closeTo?'取消閉合':'閉合檢查')+'</button><button id="un">復原</button>')+'</div>';
   $('v').oninput=()=>{src='v';upd();};$('v').onkeydown=e=>{if(e.key==='Enter')commit();};$('sv').onclick=commit;src='v';
