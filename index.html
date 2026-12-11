@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#d7261e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="水準測量"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e0e0e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="水準測量"><link rel="apple-touch-icon" href="icon-180.png">
 <title>水準測量</title>
 <style>
 /* VOICE: 工地現場的計算機，打讀尺就出答案
@@ -9,8 +9,8 @@
    PICTURE: 頂部大數字機器高
    COLOUR and TYPE: 白底黑字、水準尺紅；系統中文字體、等寬數字
    LAYOUT: 單欄：機器高 → 讀尺 → 紀錄（新的在上） */
-:root{color-scheme:light dark;--bg:light-dark(#f3f3f0,#0e0e0e);--card:light-dark(#fff,#1b1b1b);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#9c9c9c);--line:light-dark(#dcdcd6,#333);--red:#d7261e;--redbg:light-dark(#fde8e6,#3a1210);--warn:light-dark(#fff2bf,#352c00);--wink:light-dark(#6a4800,#ffd65c);--ok:light-dark(#08743a,#4cd685)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:light-dark(#f3f3f0,#0e0e0e);--card:light-dark(#fff,#1b1b1b);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#9c9c9c);--line:light-dark(#dcdcd6,#333);--red:#d7261e;--redbg:light-dark(#fde8e6,#3a1210);--warn:light-dark(#fff2bf,#352c00);--wink:light-dark(#6a4800,#ffd65c);--ok:light-dark(#08743a,#4cd685)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow:hidden;font-variant-numeric:tabular-nums}
 #app{position:fixed;left:0;right:0;top:0;height:100dvh;display:flex;flex-direction:column;max-width:640px;margin:0 auto}
@@ -24,13 +24,16 @@ input,textarea,select{width:100%;min-height:44px;font-size:17px;padding:10px 12p
 #list{flex:1;overflow-y:auto;padding:0 10px 8px;-webkit-overflow-scrolling:touch}
 #dock{flex:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
 
-#top{background:var(--red);color:#fff;border-radius:14px;padding:8px 12px;display:flex;gap:12px;align-items:flex-end;justify-content:space-between}
-#top .lab{font-size:13px;opacity:.9}
-#top .col{display:grid;grid-template-columns:auto auto auto;column-gap:8px;align-items:baseline}#top .col span{font-size:15px;font-weight:600}#top .col b{text-align:right;font-size:18px;font-weight:700;line-height:1.15}#top .col i{grid-column:1/-1;border-top:2px solid #fff;margin:2px 0 1px}#top .col .k{font-size:18px;font-weight:800}#top .col b.h{font-size:28px;font-weight:800;line-height:1.1}
-#pv{text-align:right;flex:1}#pv .f{font-size:13px;opacity:.9}#pv .cl{font-size:14px;font-weight:700;background:#fff;color:var(--red);border-radius:6px;padding:1px 6px;display:inline-block;margin-top:2px}#pv .cl.g{color:#08743a}
+#top{border-radius:14px;padding:6px 6px 8px;margin-top:8px;background:#16181d;color:#e4e4e4;border:1px solid #3a3f4b}
+#top .lab{font-size:13px;opacity:.95;display:flex;justify-content:space-between;align-items:center;padding:0 8px;min-height:22px}
+#top .r{display:grid;grid-template-columns:4.2em 1.4em 1fr;align-items:baseline;font-size:19px;line-height:1.4;padding:0 8px;border-radius:7px;font-weight:600}
+#top .r b{text-align:right;font-weight:700}
+#top .hi{background:#2b2f38;color:#ffcf33;font-weight:800;font-family:"Songti TC","Noto Serif TC","PMingLiU",serif}#top .hi b{font-weight:800}
+#top .res{color:#5fe08c;font-weight:800}#top .res b{font-weight:800}
+#pv .cl{font-size:13px;font-weight:700;background:#fff;color:#c01d16;border-radius:6px;padding:0 6px}#pv .cl.g{color:#08743a}
 #msgs:empty{display:none}#msgs .msg{margin-top:6px;padding:5px 10px;font-size:15px}
-.inrow{display:flex;gap:8px}#msgs .msg{margin:0 0 6px}#top{margin-top:8px}
-.bx{flex:1;position:relative;display:block}.bx span{position:absolute;left:10px;top:3px;font-size:12px;color:var(--mut);pointer-events:none}.bx input{font-size:clamp(22px,6.6vw,28px);font-weight:800;padding:14px 8px 2px;text-align:right;min-height:58px}
+.inrow{display:flex;gap:8px}#msgs .msg{margin:0 0 6px}
+.bx{flex:1;position:relative;display:block}.bx span{position:absolute;left:10px;top:3px;font-size:12px;color:var(--mut);pointer-events:none}.bx input{font-size:clamp(19px,5.6vw,26px);font-weight:800;padding:14px 8px 2px;text-align:right;min-height:58px}
 #sv{flex:none;width:70px;min-height:58px;background:var(--ink);color:var(--bg);font-size:20px;font-weight:800;border:0}
 #dock .tools{margin-top:8px}#dock .tools button{min-height:40px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
@@ -174,7 +177,8 @@ function renderDock(){const rt=cur(),c=calc(),T=$('top'),E=$('entry');
   if(!rt){T.style.display='none';E.innerHTML='<button class="start" id="st0">＋ 新增測線</button>';$('st0').onclick=()=>{newRoute();render();pickSheet();};return;}
   if(!pend&&c.HI==null){T.style.display='none';E.innerHTML='<button class="start" id="st1">選後視點，開始測</button>';$('st1').onclick=pickSheet;return;}
   T.style.display='';const bs=[...c.rows].reverse().find(r=>r.kind==='BS');
-  T.innerHTML='<div><div class="lab">第 '+(pend?c.st+1:c.st)+' 站</div><div class="col"><span>高程</span><span></span><b>'+f3(pend?pend.elev:bs.base)+'</b><span>尺高</span><span>＋</span><b id="tv">'+(pend?'？':f3(bs.v))+'</b><i></i><span class="k">機器高</span><span></span><b class="h" id="th">'+(pend?'—':f3(c.HI))+'</b></div></div><div id="pv"></div>';
+  const row=(c,l,sg,id,v)=>'<div class="r'+(c?' '+c:'')+'"><span>'+l+'</span><span>'+sg+'</span><b'+(id?' id="'+id+'"':'')+'>'+v+'</b></div>';
+  T.innerHTML='<div class="lab"><span>第 '+(pend?c.st+1:c.st)+' 站</span><span id="pv"></span></div>'+row('','高程','','',f3(pend?pend.elev:bs.base))+row('','尺高','＋','tv',pend?'？':f3(bs.v))+row('hi','機器高','＝','th',pend?'—':f3(c.HI))+row('','讀尺','−','rv','？')+row('res','高程','＝','re','—');
   E.innerHTML='<div id="msgs"></div><div class="inrow">'+(pend?'':'<label class="bx"><span>高程</span><input id="e" inputmode="decimal" autocomplete="off" placeholder="—" enterkeyhint="done"></label>')+'<label class="bx"><span>'+(pend?'後視讀尺':'讀尺')+'</span><input id="v" inputmode="decimal" autocomplete="off" placeholder="0.000" enterkeyhint="done"></label><button id="sv">存</button></div>'+
    '<div class="tools">'+(pend?'<button id="bk">重選後視點</button>':'<button id="chg">換站</button><button id="clo">'+(closeTo?'取消閉合':'閉合檢查')+'</button><button id="un">復原</button>')+'</div>';
   $('v').oninput=()=>{src='v';upd();};$('v').onkeydown=e=>{if(e.key==='Enter')commit();};$('sv').onclick=commit;src='v';
@@ -192,11 +196,11 @@ function upd(){const c=calc(),P=$('pv'),M=$('msgs'),E=$('e');let pr,v,m='';
   const ok=isFinite(v)&&v>=0&&v<10&&!(src==='e'&&v>5);
   if(ok&&pr.cm)m+='<div class="msg w">'+esc($('v').value.trim())+' 公分 ＝ '+f3(v)+' m</div>';
   if(ok&&src==='v'&&v>5)m+='<div class="msg w">讀尺超過 5 m，確認一下</div>';
-  if(pend){$('tv').textContent=ok?f3(v):'？';$('th').textContent=ok?f3(r3(pend.elev+v)):'—';P.innerHTML='<div class="f">後視 '+esc(pend.label)+'</div>';}
+  if(pend){$('tv').textContent=ok?f3(v):'？';$('th').textContent=ok?f3(r3(pend.elev+v)):'—';P.textContent='後視 '+pend.label;}
   else{const el=ok?r3(c.HI-v):null,k=closeTo&&known().find(k=>k.name===closeTo);let cl='';if(src==='v')E.value=el==null?'':f3(el);
     if(k)cl=el==null?'<div class="cl">閉合 '+esc(k.name)+' '+f3(k.elev)+'</div>':'<div class="cl'+(Math.abs(el-k.elev)>S.tol?'':' g')+'">'+esc(k.name)+' 差 '+sg(r3(el-k.elev))+(Math.abs(el-k.elev)>S.tol?' 超過':' 可以')+'</div>';
     else if(el!=null&&src==='v'&&c.last&&Math.abs(el-c.last.elev)>2)m+='<div class="msg w">比上一點 '+sg(r3(el-c.last.elev))+' m，確認一下</div>';
-    P.innerHTML='<div class="f">'+(ok?f3(c.HI)+' − '+f3(v)+' ＝ '+f3(el):'機器高 − 讀尺 ＝ 高程')+'</div>'+cl;}
+    P.innerHTML=cl;$('rv').textContent=ok?f3(v):'？';$('re').textContent=el==null?'—':f3(el);}
   M.innerHTML=m;}
 function curRead(){if(!pend&&src==='e'){const t=$('e').value.trim().replace(',','.'),el=t===''?NaN:+t,v=isFinite(el)?r3(calc().HI-el):NaN;return isFinite(v)&&v>=0&&v<=5?v:NaN;}const v=parseRead($('v').value).v;return isFinite(v)&&!checkRead(v)?v:NaN;}
 
@@ -267,6 +271,7 @@ function askDel(btn,what,fn){btn.onclick=()=>{const d=document.createElement('di
 function recSheet(id){const rt=cur(),r=rt.recs.find(x=>x.id===id);if(!r)return;const c=compute(rt,known()),o=c.rows.find(x=>x.id===id),isBS=r.kind==='BS',last=rt.recs[rt.recs.length-1]===r;
   const used=!isBS&&rt.recs.some(x=>x.kind==='BS'&&x.ref===r.id),canDel=isBS?last:!used;
   openSheet('<h2>'+(isBS?'第 '+o.st+' 站　機器高 '+f3(o.HI):'#'+o.no+'　高程 '+f3(o.elev))+'</h2>'+
+   (isBS?'':'<button class="start" id="e_chg" style="margin:0 0 12px">用這點換站</button>')+
    '<div class="lbl">讀尺（改了後面自動重算）</div><input id="e_v" inputmode="decimal" value="'+r.v.toFixed(3)+'">'+
    (isBS?(r.ref&&c.el[r.ref]?'':'<div class="lbl" style="margin-top:8px">後視點高程</div><input id="e_el" inputmode="decimal" value="'+f3(r.elev)+'">'):
    '<div class="grid2" style="margin-top:8px"><div><div class="lbl">名稱</div><input id="e_nm" value="'+esc(r.name||'')+'"></div><div><div class="lbl">設計高程</div><input id="e_ds" inputmode="decimal" value="'+(r.design!=null?r.design:'')+'"></div></div><div class="lbl" style="margin-top:8px">備註</div><textarea id="e_nt" rows="2" placeholder="例如：紅漆、電桿旁">'+esc(r.note||'')+'</textarea>')+
@@ -274,6 +279,7 @@ function recSheet(id){const rt=cur(),r=rt.recs.find(x=>x.id===id);if(!r)return;c
    '<div id="e_msg">'+(used?'<div class="l2" style="color:var(--mut);margin-top:6px">這點被拿來當後視，不能刪，可以改讀尺</div>':'')+'</div><button class="save" id="e_ok">完成</button>');
   drawThumbs($('e_th'),r.ph||[],i=>{r.ph.splice(i,1);save(rt.id);recSheet(id);render(1);});
   $('e_ph').onclick=()=>pickPhoto(r,true);
+  if($('e_chg'))$('e_chg').onclick=()=>{pend={ref:r.id,elev:o.elev,name:r.name||'',label:'#'+o.no+(r.name?' '+r.name:'')};closeTo='';closeSheet();render(1);$('v').focus();};
   if($('e_kn'))$('e_kn').onclick=()=>{const n=($('e_nm').value.trim())||f3(o.elev),ks=known(),ex=ks.find(k=>k.name===n);if(ex)ex.elev=o.elev;else ks.push({name:n,elev:o.elev});save();$('e_msg').innerHTML='<div class="msg g">已存成已知點 '+esc(n)+' = '+f3(o.elev)+'</div>';};
   if($('e_del'))askDel($('e_del'),isBS?'這一站':'這一點',()=>{rt.recs.splice(rt.recs.indexOf(r),1);save(rt.id);closeSheet();render(1);});
   $('e_ok').onclick=()=>{const v=parseRead($('e_v').value).v;if(!isFinite(v)||checkRead(v)){$('e_msg').innerHTML='<div class="msg e">讀尺不對</div>';return;}
@@ -368,7 +374,7 @@ if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);}wind
 /* ---------- 啟動 ---------- */
 (async()=>{idb=await openIDB();let j=await tx('kv',s=>s.get('S'));if(!j)try{j=localStorage.getItem('lv621');}catch(e){}
   if(j)try{const o=JSON.parse(j);if(o.ver!==3){tx('kv',s=>s.put(j,'S_v'+(o.ver||1)));S=migrate(o);S.routes.forEach(r=>dirty.add(r.id));fix();saveLocal();}else S=Object.assign(S,o);}catch(e){}
-  fix();fit();render();initCloud();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
+    fix();fit();render();initCloud();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
   try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}})();
 }
 </script></body></html>
