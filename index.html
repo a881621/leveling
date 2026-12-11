@@ -29,7 +29,7 @@ input,textarea,select{width:100%;min-height:44px;font-size:17px;padding:10px 12p
 #top .col{display:grid;grid-template-columns:auto auto auto;column-gap:8px;align-items:baseline}#top .col span{font-size:15px;font-weight:600}#top .col b{text-align:right;font-size:18px;font-weight:700;line-height:1.15}#top .col i{grid-column:1/-1;border-top:2px solid #fff;margin:2px 0 1px}#top .col .k{font-size:18px;font-weight:800}#top .col b.h{font-size:28px;font-weight:800;line-height:1.1}
 #pv{text-align:right;flex:1}#pv .f{font-size:13px;opacity:.9}#pv .big{font-size:34px;font-weight:800;line-height:1.05}#pv .cl{font-size:14px;font-weight:700;background:#fff;color:var(--red);border-radius:6px;padding:1px 6px;display:inline-block;margin-top:2px}#pv .cl.g{color:#08743a}
 #msgs:empty{display:none}#msgs .msg{margin-top:6px;padding:5px 10px;font-size:15px}
-.inrow{display:flex;gap:8px;margin-top:8px}
+.inrow{display:flex;gap:8px}#msgs .msg{margin:0 0 6px}#top{margin-top:8px}
 #v{flex:1;font-size:32px;font-weight:800;padding:2px 12px;text-align:right;min-height:54px}
 #sv{flex:none;width:88px;min-height:54px;background:var(--ink);color:var(--bg);font-size:20px;font-weight:800;border:0}
 #dock .tools{margin-top:8px}#dock .tools button{min-height:40px}
@@ -82,7 +82,7 @@ h3{margin:16px 0 0;font-size:15px;color:var(--mut);font-weight:600}
 <div id="app">
 <div id="hd"><button id="arBtn"></button><button id="rtBtn"></button><button id="addBtn" aria-label="新增測線">+</button><button id="moreBtn" aria-label="更多">⋯</button></div>
 <div id="list"></div>
-<div id="dock"><div id="top"></div><div id="entry"></div></div>
+<div id="dock"><div id="entry"></div><div id="top"></div></div>
 </div>
 <div id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="viewer"><img id="vimg" alt="照片"></div>
