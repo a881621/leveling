@@ -12,24 +12,30 @@
 :root{color-scheme:light dark;--bg:light-dark(#f3f3f0,#0e0e0e);--card:light-dark(#fff,#1b1b1b);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#9c9c9c);--line:light-dark(#dcdcd6,#333);--red:#d7261e;--redbg:light-dark(#fde8e6,#3a1210);--warn:light-dark(#fff2bf,#352c00);--wink:light-dark(#6a4800,#ffd65c);--ok:light-dark(#08743a,#4cd685)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow:hidden;font-variant-numeric:tabular-nums}
+#app{position:fixed;left:0;right:0;top:0;height:100dvh;display:flex;flex-direction:column;max-width:640px;margin:0 auto}
 button,input,textarea,select{font:inherit;color:inherit}
 button{min-height:44px;border-radius:10px;background:var(--card);border:1px solid var(--line);padding:0 12px;cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:1px}
 input,textarea,select{width:100%;min-height:44px;font-size:17px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
-.wrap{max-width:640px;margin:0 auto;padding:0 12px 40px}
-#hd{display:flex;align-items:center;gap:8px;padding:10px 0}
-#hd .rt{flex:1;text-align:left;font-weight:700;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#cloud{font-size:13px;color:var(--mut);white-space:nowrap}
-#top{background:var(--red);color:#fff;border-radius:16px;padding:12px 16px 14px}
-#top .lab{font-size:15px;opacity:.9;display:flex;justify-content:space-between}
-#top .col{display:grid;grid-template-columns:auto auto 1fr;column-gap:10px;align-items:baseline;justify-content:start;width:fit-content;max-width:100%}#top .col span{font-size:20px;font-weight:600}#top .col b{text-align:right;font-size:clamp(26px,8vw,34px);font-weight:700;line-height:1.2}#top .col i{grid-column:1/-1;border-top:2px solid #fff;margin:4px 0 2px}#top .col .k{font-size:24px;font-weight:800}#top .col b.h{font-size:clamp(42px,13vw,60px);font-weight:800;letter-spacing:-.5px;line-height:1.1}
+#hd{display:flex;align-items:center;gap:6px;padding:8px 10px;flex:none}
+#hd button{min-height:42px;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+#arBtn{flex:1 1 0}#rtBtn{flex:1.3 1 0}#addBtn{flex:none;width:46px;font-size:26px;padding:0;background:var(--ink);color:var(--bg);border-color:var(--ink)}#moreBtn{flex:none;width:42px;padding:0;font-size:20px}
+#list{flex:1;overflow-y:auto;padding:0 10px 8px;-webkit-overflow-scrolling:touch}
+#dock{flex:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+
+#top{background:var(--red);color:#fff;border-radius:14px;padding:8px 12px;display:flex;gap:12px;align-items:flex-end;justify-content:space-between}
+#top .lab{font-size:13px;opacity:.9}
+#top .col{display:grid;grid-template-columns:auto auto auto;column-gap:8px;align-items:baseline}#top .col span{font-size:15px;font-weight:600}#top .col b{text-align:right;font-size:18px;font-weight:700;line-height:1.15}#top .col i{grid-column:1/-1;border-top:2px solid #fff;margin:2px 0 1px}#top .col .k{font-size:18px;font-weight:800}#top .col b.h{font-size:28px;font-weight:800;line-height:1.1}
+#pv{text-align:right;flex:1}#pv .f{font-size:13px;opacity:.9}#pv .big{font-size:34px;font-weight:800;line-height:1.05}#pv .cl{font-size:14px;font-weight:700;background:#fff;color:var(--red);border-radius:6px;padding:1px 6px;display:inline-block;margin-top:2px}#pv .cl.g{color:#08743a}
+#msgs:empty{display:none}#msgs .msg{margin-top:6px;padding:5px 10px;font-size:15px}
+.inrow{display:flex;gap:8px;margin-top:8px}
+#v{flex:1;font-size:32px;font-weight:800;padding:2px 12px;text-align:right;min-height:54px}
+#sv{flex:none;width:88px;min-height:54px;background:var(--ink);color:var(--bg);font-size:20px;font-weight:800;border:0}
+#dock .tools{margin-top:8px}#dock .tools button{min-height:40px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
 .row{display:flex;gap:8px;align-items:center}
 .lbl{font-size:15px;color:var(--mut);margin:0 0 4px}
-#v{font-size:40px;font-weight:800;padding:6px 12px;text-align:right}
-#pv{margin:8px 0 2px;text-align:right}
-#pv .f{font-size:15px;color:var(--mut)}#pv .big{font-size:38px;font-weight:800;line-height:1.1}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .chips button{min-height:38px;font-size:15px;padding:0 10px}
 .chips button.on{border-color:var(--red);color:var(--red);font-weight:700}
@@ -41,25 +47,29 @@ input,textarea,select{width:100%;min-height:44px;font-size:17px;padding:10px 12p
 .pick b{font-size:20px}.pick small{color:var(--mut);font-size:14px}
 .thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.thumbs:empty{display:none}
 .thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
-.rec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-top:8px;cursor:pointer}
+.rec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;margin-top:6px;cursor:pointer}
 .rec .l1{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.rec .el{font-size:28px;font-weight:800}.rec .nm{font-weight:700;font-size:17px;overflow-wrap:anywhere}
-.rec .no{font-size:16px;font-weight:700;color:var(--mut)}
+.rec .el{font-size:24px;font-weight:800}.rec .nm{font-weight:700;font-size:16px;overflow-wrap:anywhere}
+.rec .no{font-size:15px;font-weight:700;color:var(--mut)}
 .rec .l2{font-size:15px;color:var(--mut)}
 .rec.bs{background:transparent;border-style:dashed}
 .rec.bs .f{font-size:15px;font-weight:700}
-.rec .cam{min-height:36px;font-size:14px;padding:0 10px}
+.rec .cam{min-height:34px;font-size:14px;padding:0 10px}
 .tag{display:inline-block;font-size:14px;font-weight:700;border-radius:6px;padding:1px 7px;margin:4px 6px 0 0}
 .tag.cut{background:light-dark(#e6efff,#132643);color:light-dark(#1747a6,#8db4ff)}
 .tag.fill,.tag.okc{background:light-dark(#e9f6ec,#11301b);color:var(--ok)}
 .tag.bad{background:var(--red);color:#fff}
 .note{font-size:15px;margin-top:2px;white-space:pre-wrap;overflow-wrap:anywhere}
-h3{margin:18px 0 0;font-size:15px;color:var(--mut);font-weight:600}
+h3{margin:16px 0 0;font-size:15px;color:var(--mut);font-weight:600}
 #sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:5}
 #sheet.open{display:flex}
 #sheet .in{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 14px 28px}
 #sheet h2{margin:0 0 10px;font-size:20px}
 .cur{border-color:var(--red)!important;font-weight:700}
+.li{display:flex;gap:6px;margin-top:6px;align-items:stretch}.li .pick{margin-top:0;flex:1}.li .del{flex:none;color:var(--red);font-size:15px;min-height:52px}
+.cfm{display:flex;gap:6px;align-items:center;margin-top:6px;background:var(--redbg);border-radius:10px;padding:6px 8px 6px 12px;font-weight:700;color:var(--red)}.cfm span{flex:1}.cfm .y{background:var(--red);color:#fff;border:0}
+.add{width:100%;margin-top:8px;border-style:dashed;font-weight:700}
+.start{width:100%;min-height:56px;background:var(--ink);color:var(--bg);font-size:19px;font-weight:800;border:0;margin-top:8px}
 .danger{color:var(--red)}.danger.cf{background:var(--red);color:#fff}
 .bk{border-collapse:collapse;font-size:14px;min-width:640px;background:var(--card)}.bk th,.bk td{border:1px solid var(--line);padding:5px 7px;text-align:right;white-space:nowrap;vertical-align:top}.bk th{background:var(--ink);color:var(--bg);font-weight:600}.bk td.t{text-align:left;white-space:pre-wrap;min-width:90px}.bk td.f{text-align:left;color:var(--mut);font-size:13px}.bk tr.st td{background:light-dark(#fff6f5,#241312)}
 .scroll{overflow-x:auto}
@@ -69,11 +79,10 @@ h3{margin:18px 0 0;font-size:15px;color:var(--mut);font-weight:600}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media (prefers-reduced-motion:no-preference){#sheet .in{animation:up .18s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
 </style></head><body>
-<div class="wrap">
-<div id="hd"><button class="rt" id="rtBtn">水準測量</button><span id="cloud">僅存手機</span><button id="menuBtn">選單</button></div>
-<div id="top"></div>
-<div id="entry" class="card"></div>
+<div id="app">
+<div id="hd"><button id="arBtn"></button><button id="rtBtn"></button><button id="addBtn" aria-label="新增測線">+</button><button id="moreBtn" aria-label="更多">⋯</button></div>
 <div id="list"></div>
+<div id="dock"><div id="top"></div><div id="entry"></div></div>
 </div>
 <div id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="viewer"><img id="vimg" alt="照片"></div>
@@ -100,7 +109,11 @@ function chain(t){t=String(t||'').trim();const m=t.match(/^(\d+)\s*[+kK]\s*(\d+(
 function slope(h1,h2,d){const dh=r3(h2-h1),cm=Math.round(dh/d*1000)/10;return{dh,cm,pct:Math.round(dh/d*10000)/100,n:dh?Math.round(Math.abs(d/dh)*10)/10:null,down:dh<0};}
 const ymd=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 /* 舊版資料（測線／轉點）轉成新版（工區→天） */
-function migrate(o){if(o&&o.ver===2)return o;o=o||{};const a={id:'a0',name:(o.routes||[]).length||(o.known||[]).length?'未分類':'工區1',known:(o.known||[]).map(k=>({name:k.name,elev:k.elev}))},by={};
+function migrate(o){return mig3(mig2(o));}
+/* v2（一天一份）→ v3（工區→日期→測線） */
+function mig3(o){if(o.ver===3)return o;const cnt={};o.routes.forEach(r=>{const k=r.area+'|'+r.date;cnt[k]=(cnt[k]||0)+1;if(!r.name)r.name='測線'+cnt[k];r.slopes=r.slopes||[];});
+  o.areas.forEach(a=>{if(a.name==='未分類')a.name='舊紀錄';});o.ver=3;if(!o.cur){const l=o.routes[o.routes.length-1];o.cur=l?l.id:null;}return o;}
+function mig2(o){if(o&&o.ver>=2)return o;o=o||{};const a={id:'a0',name:(o.routes||[]).length||(o.known||[]).length?'未分類':'工區1',known:(o.known||[]).map(k=>({name:k.name,elev:k.elev}))},by={};
   for(const rt of (o.routes||[]).slice().sort((x,y)=>(x.t||0)-(y.t||0))){if(!rt.start)continue;const date=ymd(rt.t||Date.now());const n=by[date]||(by[date]={id:rt.id,area:'a0',date,recs:[],slopes:[]});
     let tp={elev:rt.start.elev,name:rt.start.name,ref:null},HI=null;
     for(const r of rt.recs||[]){if(r.kind==='BS'){HI=r3(tp.elev+r.v);n.recs.push({id:r.id,kind:'BS',v:r.v,t:r.t,ph:r.ph||[],ref:tp.ref,elev:tp.elev,name:tp.name});}
@@ -115,8 +128,8 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
 const md=d=>{const p=d.split('-');return (+p[1])+'/'+(+p[2]);};
 
-let S={ver:2,areas:[],routes:[],area:null,tol:0.02,saved:0};
-let day=ymd(Date.now()),pend=null,picking=false;
+let S={ver:3,areas:[],routes:[],area:null,cur:null,tol:0.02,saved:0};
+let pend=null,closeTo='';
 const dirty=new Set();let metaDirty=false;
 
 /* ---------- 本機儲存 ---------- */
@@ -129,17 +142,17 @@ function saveLocal(){S.saved=Date.now();const j=JSON.stringify(S);tx('kv',s=>s.p
 
 /* ---------- 雲端備份（只有在 Claude 頁面裡才有） ---------- */
 let db=null,me=null,assets=null,cloudBusy=false,cloudT=null;
-function setCloud(t){$('cloud').textContent=t;}
+let cloudTxt='紀錄只存在這支手機';function setCloud(t){cloudTxt=t==='僅存手機'?'紀錄只存在這支手機':t;}
 function queueCloud(rid){if(rid)dirty.add(rid);metaDirty=true;if(!db)return;clearTimeout(cloudT);cloudT=setTimeout(pushCloud,1500);}
 async function pushCloud(){if(!db||cloudBusy)return;cloudBusy=true;setCloud('備份中…');
   try{for(const id of [...dirty]){const r=S.routes.find(x=>x.id===id);const ref=db.collection('data/users/'+me).doc('r_'+id);if(r)await ref.set({json:JSON.stringify(r)});else await ref.delete();dirty.delete(id);}
-    if(metaDirty){metaDirty=false;await db.collection('data/users/'+me).doc('meta').set({ver:2,areas:S.areas,area:S.area,tol:S.tol,ids:S.routes.map(r=>r.id),saved:S.saved});}
+    if(metaDirty){metaDirty=false;await db.collection('data/users/'+me).doc('meta').set({ver:3,areas:S.areas,area:S.area,cur:S.cur,tol:S.tol,ids:S.routes.map(r=>r.id),saved:S.saved});}
     setCloud('已雲端備份');}catch(e){setCloud('僅存手機');}
   cloudBusy=false;if(dirty.size||metaDirty){clearTimeout(cloudT);cloudT=setTimeout(pushCloud,3000);}}
 async function initCloud(){try{if(!window.claude||!claude.use)return;const u=await claude.use('user');const d=await claude.use('db');if(!u||!d)return;me=await u.id();if(!me)return;db=d;try{assets=await claude.use('assets');}catch(e){}
   const col=db.collection('data/users/'+me);const m=await col.doc('meta').get();const pushAll=()=>{S.routes.forEach(r=>dirty.add(r.id));metaDirty=true;pushCloud();};
-  if(m.exists&&m.data().ver===2){const c=m.data();if((c.saved||0)>S.saved){const rs=[];for(const id of c.ids||[]){const s=await col.doc('r_'+id).get();if(s.exists)try{rs.push(JSON.parse(s.data().json));}catch(e){}}
-      S.areas=c.areas||S.areas;S.area=c.area||S.area;S.tol=c.tol||S.tol;S.routes=rs;S.saved=c.saved;const j=JSON.stringify(S);tx('kv',s=>s.put(j,'S'));fix();render();}
+  if(m.exists&&m.data().ver===3){const c=m.data();if((c.saved||0)>S.saved){const rs=[];for(const id of c.ids||[]){const s=await col.doc('r_'+id).get();if(s.exists)try{rs.push(JSON.parse(s.data().json));}catch(e){}}
+      S.areas=c.areas||S.areas;S.area=c.area||S.area;S.cur=c.cur||S.cur;S.tol=c.tol||S.tol;S.routes=rs;S.saved=c.saved;const j=JSON.stringify(S);tx('kv',s=>s.put(j,'S'));fix();render();}
     else if((c.saved||0)<S.saved)pushAll();}
   else if(S.routes.length||S.areas.length)pushAll();
   setCloud('已雲端備份');}catch(e){setCloud('僅存手機');}}
@@ -148,69 +161,67 @@ function save(rid){saveLocal();queueCloud(rid);}
 /* ---------- 資料 ---------- */
 const area=()=>S.areas.find(a=>a.id===S.area);
 const known=()=>(area()||{known:[]}).known;
-const cur=()=>S.routes.find(r=>r.area===S.area&&r.date===day);
-function ensure(){let r=cur();if(!r){r={id:uid(),area:S.area,date:day,recs:[],slopes:[]};S.routes.push(r);}return r;}
-function fix(){if(!S.areas.length)S.areas.push({id:uid(),name:'工區1',known:[]});if(!area())S.area=S.areas[0].id;S.areas.forEach(a=>a.known=a.known||[]);}
+const cur=()=>S.routes.find(r=>r.id===S.cur&&r.area===S.area);
+const today=()=>ymd(Date.now());
+function newRoute(){const d=today(),n=S.routes.filter(r=>r.area===S.area&&r.date===d).length+1;const r={id:uid(),area:S.area,date:d,name:'測線'+n,recs:[],slopes:[]};S.routes.push(r);S.cur=r.id;pend=null;closeTo='';save(r.id);return r;}
+function fix(){if(!S.areas.length)S.areas.push({id:uid(),name:'工區1',known:[]});if(!area())S.area=S.areas[0].id;S.areas.forEach(a=>a.known=a.known||[]);
+  if(!cur()){const l=S.routes.filter(r=>r.area===S.area).pop();S.cur=l?l.id:null;}}
 
-/* ---------- 畫面 ---------- */
-function render(){const a=area();$('rtBtn').textContent=a.name+'　'+md(day)+(day===ymd(Date.now())?'':'（非今天）');renderTop();renderEntry();renderList();}
-function renderTop(){const rt=cur(),c=rt?compute(rt,known()):{HI:null,st:0,rows:[]},T=$('top');
-  const col=(st,a,b,h)=>'<div class="lab">'+st+'</div><div class="col"><span>高程</span><span></span><b>'+a+'</b><span>尺高</span><span>＋</span><b>'+b+'</b><i></i><span class="k">機器高</span><span></span><b class="h">'+h+'</b></div>';
-  if(pend){T.innerHTML=col('第 '+(c.st+1)+' 站',f3(pend.elev),'？','—');return;}
-  if(c.HI==null){T.innerHTML=col('還沒架站，先選後視的點','—','—','—');return;}
-  const bs=[...c.rows].reverse().find(r=>r.kind==='BS');
-  T.innerHTML=col('第 '+c.st+' 站',f3(bs.base),f3(bs.v),f3(c.HI));}
-
-function renderEntry(){const rt=cur(),c=rt?compute(rt,known()):{HI:null,rows:[],st:0},E=$('entry');
-  if(!pend&&(picking||c.HI==null)){renderPicker(c);return;}
-  const isBS=!!pend,ks=known();
-  E.innerHTML='<div class="lbl">'+(isBS?'後視 '+esc(pend.label)+' 的讀尺':'讀尺')+'</div><input id="v" inputmode="decimal" autocomplete="off" placeholder="0.000" enterkeyhint="done">'+
-   '<div id="pv"></div><div id="msgs"></div>'+
-   (isBS?'':'<input id="nm" placeholder="名稱（可不填）" autocomplete="off" style="margin-top:8px">'+(ks.length?'<div class="chips">'+ks.map(k=>'<button data-kn="'+esc(k.name)+'">閉合 '+esc(k.name)+'</button>').join('')+'</div>':''))+
-   '<button class="save" id="sv">存</button>'+
-   '<div class="tools">'+(isBS?'<button id="bk">重選後視點</button>':'<button id="un">復原</button><button id="chg">換站</button>')+'</div>';
+/* ---------- 畫面：紀錄在上，機器高和讀尺在最下面 ---------- */
+function render(keep){const rt=cur();$('arBtn').textContent=area().name;$('rtBtn').textContent=rt?md(rt.date)+' '+rt.name:'沒有測線';renderList();renderDock();if(!keep){const L=$('list');L.scrollTop=L.scrollHeight;}}
+function calc(){const rt=cur();return rt?compute(rt,known()):{HI:null,st:0,rows:[],el:{}};}
+function renderDock(){const rt=cur(),c=calc(),T=$('top'),E=$('entry');
+  if(!rt){T.style.display='none';E.innerHTML='<button class="start" id="st0">＋ 新增測線</button>';$('st0').onclick=()=>{newRoute();render();pickSheet();};return;}
+  if(!pend&&c.HI==null){T.style.display='none';E.innerHTML='<button class="start" id="st1">選後視點，開始測</button>';$('st1').onclick=pickSheet;return;}
+  T.style.display='';const bs=[...c.rows].reverse().find(r=>r.kind==='BS');
+  T.innerHTML='<div><div class="lab">第 '+(pend?c.st+1:c.st)+' 站</div><div class="col"><span>高程</span><span></span><b>'+f3(pend?pend.elev:bs.base)+'</b><span>尺高</span><span>＋</span><b id="tv">'+(pend?'？':f3(bs.v))+'</b><i></i><span class="k">機器高</span><span></span><b class="h" id="th">'+(pend?'—':f3(c.HI))+'</b></div></div><div id="pv"></div>';
+  E.innerHTML='<div id="msgs"></div><div class="inrow"><input id="v" inputmode="decimal" autocomplete="off" placeholder="'+(pend?'後視讀尺':'讀尺')+'" enterkeyhint="done"><button id="sv">存</button></div>'+
+   '<div class="tools">'+(pend?'<button id="bk">重選後視點</button>':'<button id="chg">換站</button><button id="clo">'+(closeTo?'取消閉合':'閉合檢查')+'</button><button id="un">復原</button>')+'</div>';
   $('v').oninput=upd;$('v').onkeydown=e=>{if(e.key==='Enter')commit();};$('sv').onclick=commit;
-  E.querySelectorAll('[data-kn]').forEach(b=>b.onclick=()=>{$('nm').value=$('nm').value===b.dataset.kn?'':b.dataset.kn;upd();});
-  if($('nm'))$('nm').oninput=upd;
-  if($('bk'))$('bk').onclick=()=>{pend=null;picking=true;render();};
-  if($('un'))$('un').onclick=undo;
-  if($('chg'))$('chg').onclick=()=>{picking=true;render();window.scrollTo({top:0});};
+  if($('bk'))$('bk').onclick=()=>{pend=null;render(1);pickSheet();};
+  if($('chg'))$('chg').onclick=pickSheet;if($('un'))$('un').onclick=undo;
+  if($('clo'))$('clo').onclick=()=>{if(closeTo){closeTo='';const v=$('v').value;renderDock();$('v').value=v;upd();}else closeSheetPick();};
   upd();}
 
-function renderPicker(c){const E=$('entry'),pts=c.rows.filter(r=>r.kind==='P').reverse(),ks=known();
-  E.innerHTML='<div class="lbl">'+(c.HI==null?'後視哪一點？':'換站：後視哪一點？')+'</div>'+
-   ks.map((k,i)=>'<button class="pick" data-pk="'+i+'"><span>'+esc(k.name)+' <small>已知點</small></span><b>'+f3(k.elev)+'</b></button>').join('')+
-   pts.map(p=>'<button class="pick" data-pp="'+p.id+'"><span><b>#'+p.no+'</b> '+(p.name?esc(p.name):'測點')+' <small>'+hm(p.t)+'</small></span><b>'+f3(p.elev)+'</b></button>').join('')+
-   '<div class="lbl" style="margin-top:12px">新增已知點</div><div class="row"><input id="ne" inputmode="decimal" placeholder="高程" style="flex:1.2"><input id="nn" placeholder="名稱（可不填）" style="flex:1"></div><div id="msgs"></div><button class="save" id="nadd">新增</button>'+
-   (c.HI!=null?'<div class="tools"><button id="pc">不換站</button></div>':'');
-  const go=p=>{pend=p;picking=false;render();$('v').focus();};
-  E.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const k=ks[+b.dataset.pk];go({elev:k.elev,name:k.name,label:k.name});});
-  E.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>{const p=c.el[b.dataset.pp];go({ref:p.id,elev:p.elev,name:p.name||'',label:'#'+p.no+(p.name?' '+p.name:'')});});
-  const add=()=>{const t=$('ne').value.trim().replace(',','.'),e=+t;if(t===''||!isFinite(e)){$('msgs').innerHTML='<div class="msg e">請輸入高程</div>';return;}
-    const n=$('nn').value.trim()||f3(e);const ex=ks.find(k=>k.name===n);if(ex)ex.elev=r3(e);else ks.push({name:n,elev:r3(e)});save();go({elev:r3(e),name:n,label:n});};
-  $('nadd').onclick=add;$('ne').onkeydown=e=>{if(e.key==='Enter')add();};
-  if($('pc'))$('pc').onclick=()=>{picking=false;render();};}
-
-function upd(){const rt=cur(),c=rt?compute(rt,known()):{HI:null},pr=parseRead($('v').value),v=pr.v,P=$('pv'),M=$('msgs');
-  if(!isFinite(v)){P.innerHTML='<div class="f">'+(pend?'高程 '+f3(pend.elev)+' ＋ 尺高 ＝ 機器高':'機器高 '+f3(c.HI)+' − 尺高 ＝ 高程')+'</div><div class="big">—</div>';M.innerHTML='';return;}
-  const err=checkRead(v);let m=err?'<div class="msg e">'+err+'</div>':'';
-  if(pr.cm&&!err)m+='<div class="msg w">'+esc($('v').value.trim())+' 公分 ＝ '+f3(v)+' m</div>';
-  if(!err&&v>5)m+='<div class="msg w">讀尺超過 5 m，確認一下</div>';
-  if(pend){P.innerHTML='<div class="f">高程 '+f3(pend.elev)+' ＋ 尺高 '+f3(v)+' ＝ 機器高</div><div class="big">'+(err?'—':f3(r3(pend.elev+v)))+'</div>';}
-  else{const el=r3(c.HI-v);P.innerHTML='<div class="f">機器高 '+f3(c.HI)+' − 尺高 '+f3(v)+' ＝ 高程</div><div class="big">'+(err?'—':f3(el))+'</div>';
-    const k=known().find(k=>k.name===$('nm').value.trim());
-    if(k&&!err){const d=r3(el-k.elev);m+='<div class="msg '+(Math.abs(d)>S.tol?'e':'g')+'">'+esc(k.name)+' 應為 '+f3(k.elev)+'，閉合差 '+sg(d)+(Math.abs(d)>S.tol?'，超過容許 '+S.tol.toFixed(3):'')+'</div>';}
-    else if(!err&&c.last&&Math.abs(el-c.last.elev)>2)m+='<div class="msg w">比上一點 '+sg(r3(el-c.last.elev))+' m，確認一下</div>';}
+function upd(){const c=calc(),pr=parseRead($('v').value),v=pr.v,P=$('pv'),M=$('msgs'),ok=isFinite(v)&&!checkRead(v);
+  let m=isFinite(v)&&checkRead(v)?'<div class="msg e">'+checkRead(v)+'</div>':'';
+  if(ok&&pr.cm)m+='<div class="msg w">'+esc($('v').value.trim())+' 公分 ＝ '+f3(v)+' m</div>';
+  if(ok&&v>5)m+='<div class="msg w">讀尺超過 5 m，確認一下</div>';
+  if(pend){$('tv').textContent=ok?f3(v):'？';$('th').textContent=ok?f3(r3(pend.elev+v)):'—';P.innerHTML='<div class="f">後視 '+esc(pend.label)+'</div>';}
+  else{const el=ok?r3(c.HI-v):null,k=closeTo&&known().find(k=>k.name===closeTo);let cl='';
+    if(k)cl=el==null?'<div class="cl">閉合 '+esc(k.name)+' '+f3(k.elev)+'</div>':'<div class="cl'+(Math.abs(el-k.elev)>S.tol?'':' g')+'">'+esc(k.name)+' 差 '+sg(r3(el-k.elev))+(Math.abs(el-k.elev)>S.tol?' 超過':' 可以')+'</div>';
+    else if(el!=null&&c.last&&Math.abs(el-c.last.elev)>2)m+='<div class="msg w">比上一點 '+sg(r3(el-c.last.elev))+' m，確認一下</div>';
+    P.innerHTML='<div class="f">'+(ok?f3(c.HI)+' − '+f3(v)+' ＝ 高程':'機器高 − 讀尺 ＝ 高程')+'</div><div class="big">'+(el==null?'—':f3(el))+'</div>'+cl;}
   M.innerHTML=m;}
 
 function commit(){const pr=parseRead($('v').value),v=pr.v;if(!isFinite(v)||checkRead(v)){$('v').focus();return;}
-  const rt=ensure();
+  const rt=cur();
   if(pend){rt.recs.push({id:uid(),kind:'BS',v,t:Date.now(),ph:[],ref:pend.ref||null,elev:pend.elev,name:pend.name||''});pend=null;}
-  else rt.recs.push({id:uid(),kind:'P',v,t:Date.now(),ph:[],name:$('nm').value.trim(),note:''});
-  save(rt.id);render();window.scrollTo({top:0});$('v').focus();}
+  else{rt.recs.push({id:uid(),kind:'P',v,t:Date.now(),ph:[],name:closeTo||'',note:''});closeTo='';}
+  save(rt.id);render();$('v').focus();}
 function undo(){const rt=cur();if(!rt||!rt.recs.length)return;const r=rt.recs.pop();
-  if(r.kind==='BS'){const c=compute(rt,known());pend={ref:r.ref,elev:(r.ref&&c.el[r.ref])?c.el[r.ref].elev:r.elev,name:r.name,label:(r.ref&&c.el[r.ref])?c.el[r.ref].label:(r.name||f3(r.elev))};}
-  save(rt.id);render();$('v').value=f3(r.v);if($('nm')&&r.name)$('nm').value=r.name;upd();$('v').focus();}
+  if(r.kind==='BS'){const c=compute(rt,known()),p=r.ref&&c.el[r.ref];pend={ref:r.ref,elev:p?p.elev:r.elev,name:r.name,label:p?'#'+p.no+(p.name?' '+p.name:''):(r.name||f3(r.elev))};}
+  save(rt.id);render();if($('v')){$('v').value=f3(r.v);upd();$('v').focus();}}
+
+/* 選後視點：開始測、換站都用這一張 */
+function pickSheet(){const c=calc(),pts=c.rows.filter(r=>r.kind==='P').reverse(),ks=known();
+  openSheet('<h2>'+(c.HI==null?'後視哪一點？':'換站：後視哪一點？')+'</h2>'+
+   (ks.length?'<div class="lbl">'+esc(area().name)+' 的已知點</div>':'')+ks.map((k,i)=>'<button class="pick" data-pk="'+i+'"><span>'+esc(k.name)+'</span><b>'+f3(k.elev)+'</b></button>').join('')+
+   '<button class="add" id="kadd">＋ 新增已知點</button><div id="kform"></div>'+
+   (pts.length?'<div class="lbl" style="margin-top:12px">這條測線測過的點</div>':'')+pts.map(p=>'<button class="pick" data-pp="'+p.id+'"><span><b>#'+p.no+'</b> '+(p.name?esc(p.name):'')+' <small>'+hm(p.t)+'</small></span><b>'+f3(p.elev)+'</b></button>').join('')+
+   '<div class="tools"><button id="px">取消</button></div>');
+  const go=p=>{pend=p;closeSheet();render(1);$('v').focus();};
+  document.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const k=ks[+b.dataset.pk];go({elev:k.elev,name:k.name,label:k.name});});
+  document.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>{const p=c.el[b.dataset.pp];go({ref:p.id,elev:p.elev,name:p.name||'',label:'#'+p.no+(p.name?' '+p.name:'')});});
+  $('px').onclick=closeSheet;$('kadd').onclick=()=>knownForm($('kform'),k=>go({elev:k.elev,name:k.name,label:k.name}));
+  if(!ks.length&&!pts.length)$('kadd').click();}
+function knownForm(box,done){box.innerHTML='<div class="row" style="margin-top:8px"><input id="ne" inputmode="decimal" placeholder="高程" style="flex:1.2"><input id="nn" placeholder="名稱（可不填）" style="flex:1"></div><div id="kmsg"></div><button class="save" id="nadd">加入</button>';
+  const ks=known(),add=()=>{const t=$('ne').value.trim().replace(',','.'),e=+t;if(t===''||!isFinite(e)){$('kmsg').innerHTML='<div class="msg e">請輸入高程</div>';return;}
+    const n=$('nn').value.trim()||f3(e);let k=ks.find(x=>x.name===n);if(k)k.elev=r3(e);else{k={name:n,elev:r3(e)};ks.push(k);}save();done(k);};
+  $('nadd').onclick=add;$('ne').onkeydown=e=>{if(e.key==='Enter')add();};$('ne').focus();}
+function closeSheetPick(){const ks=known();
+  openSheet('<h2>閉合檢查：尺立在哪個已知點？</h2><div class="lbl">選了以後打讀尺，會告訴你測回來差多少</div>'+ks.map((k,i)=>'<button class="pick" data-ck="'+i+'"><span>'+esc(k.name)+'</span><b>'+f3(k.elev)+'</b></button>').join('')+(ks.length?'':'<div class="empty">這個工區還沒有已知點</div>')+'<div class="tools"><button id="px">取消</button></div>');
+  $('px').onclick=closeSheet;document.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{closeTo=ks[+b.dataset.ck].name;closeSheet();renderDock();$('v').focus();});}
 
 function drawThumbs(el,ph,onDel){if(!el)return;el.innerHTML='';ph.forEach((p,i)=>{const w=document.createElement('span');w.style.position='relative';const im=document.createElement('img');im.alt='照片';photoSrc(p).then(s=>{if(s)im.src=s;});im.onclick=e=>{e.stopPropagation();$('vimg').src=im.src;$('viewer').classList.add('open');};w.appendChild(im);
   if(onDel){const x=document.createElement('button');x.textContent='×';x.setAttribute('aria-label','移除照片');x.style.cssText='position:absolute;top:-8px;right:-8px;min-height:28px;width:28px;padding:0;border-radius:14px;background:var(--red);color:#fff;border:0';x.onclick=()=>onDel(i);w.appendChild(x);}el.appendChild(w);});}
@@ -223,25 +234,26 @@ function shrink(f){return new Promise(res=>{const u=URL.createObjectURL(f),im=ne
 $('file').onchange=async e=>{const fs=[...e.target.files],tgt=photoTarget,rt=cur();if(!tgt||!rt)return;
   for(const f of fs){const b=await shrink(f);const p={id:uid()};await tx('ph',s=>s.put(b,p.id));urlCache[p.id]=URL.createObjectURL(b);tgt.ph=(tgt.ph||[]).concat(p);
     if(assets)assets.upload(b).then(a=>{p.url=a.url;save(rt.id);}).catch(()=>{});}
-  save(rt.id);renderList();if(photoBack)recSheet(tgt.id);};
+  save(rt.id);render(1);if(photoBack)recSheet(tgt.id);};
 
-function renderList(){const rt=cur(),L=$('list');if(!rt||!rt.recs.length){L.innerHTML='';return;}
-  const c=compute(rt,known());
-  L.innerHTML='<div class="row" style="justify-content:space-between;margin-top:14px"><h3 style="margin:0">紀錄（新的在上）</h3><span class="row"><button id="slBtn">坡度</button><button id="tbBtn">紀錄表</button></span></div>'+[...c.rows].reverse().map(r=>{
+function renderList(){const rt=cur(),L=$('list');if(!rt){L.innerHTML='<div class="empty">按右上角「＋」新增測線</div>';return;}
+  const c=compute(rt,known());if(!c.rows.length){L.innerHTML='<div class="empty">'+esc(area().name)+'　'+md(rt.date)+' '+esc(rt.name)+'<br>還沒有紀錄</div>';return;}
+  L.innerHTML=c.rows.map(r=>{
     if(r.kind==='BS')return '<div class="rec bs" data-id="'+r.id+'"><div class="f">第 '+r.st+' 站　高程 '+f3(r.base)+' ＋ 尺高 '+f3(r.v)+' ＝ 機器高 '+f3(r.HI)+'</div><div class="l2">'+(r.bname&&r.bname!==f3(r.base)?'後視 '+esc(r.bname)+' · ':'')+hm(r.t)+'</div></div>';
     let tags='';if(r.cut!=null)tags+='<span class="tag '+(r.cut>0?'cut':'fill')+'">'+(r.cut>0?'挖 '+r.cut.toFixed(3):r.cut<0?'填 '+(-r.cut).toFixed(3):'＝設計')+'</span>';
     if(r.close!=null)tags+='<span class="tag '+(Math.abs(r.close)>S.tol?'bad':'okc')+'">閉合差 '+sg(r.close)+'</span>';
     return '<div class="rec" data-id="'+r.id+'"><div class="l1"><span class="el"><span class="no">#'+r.no+'</span> '+f3(r.elev)+'</span><span class="row">'+(r.name?'<span class="nm">'+esc(r.name)+'</span>':'')+'<button class="cam" data-cam="'+r.id+'">照片</button></span></div><div class="l2">機器高 '+f3(r.HI)+' − 尺高 '+f3(r.v)+' · '+hm(r.t)+'</div>'+(tags?'<div>'+tags+'</div>':'')+(r.note?'<div class="note">'+esc(r.note)+'</div>':'')+'<div class="thumbs" data-th="'+r.id+'"></div></div>';}).join('');
   L.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>recSheet(b.dataset.id));
   L.querySelectorAll('[data-cam]').forEach(b=>b.onclick=e=>{e.stopPropagation();pickPhoto(rt.recs.find(x=>x.id===b.dataset.cam),false);});
-  rt.recs.forEach(r=>{if(r.ph&&r.ph.length)drawThumbs(L.querySelector('[data-th="'+r.id+'"]'),r.ph,null);});
-  $('tbBtn').onclick=tableSheet;$('slBtn').onclick=slopeSheet;}
+  rt.recs.forEach(r=>{if(r.ph&&r.ph.length)drawThumbs(L.querySelector('[data-th="'+r.id+'"]'),r.ph,null);});}
 
 /* ---------- 底部視窗 ---------- */
 function openSheet(h){$('sheetIn').innerHTML=h;$('sheet').classList.add('open');}
 function closeSheet(){$('sheet').classList.remove('open');}
 $('sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet();};
-function twice(btn,label,fn){btn.dataset.o=btn.textContent;btn.onclick=()=>{if(btn.dataset.a){fn();}else{btn.dataset.a=1;btn.classList.add('cf');btn.textContent=label;setTimeout(()=>{if(btn.isConnected){delete btn.dataset.a;btn.classList.remove('cf');btn.textContent=btn.dataset.o;}},4000);}};}
+/* 刪除：按「刪除」後原地問一次「刪除／取消」 */
+function askDel(btn,what,fn){btn.onclick=()=>{const d=document.createElement('div');d.className='cfm';d.innerHTML='<span></span><button class="y">刪除</button><button class="n">取消</button>';d.firstChild.textContent='刪除'+what+'？';
+  const host=btn.closest('.li')||btn;host.style.display='none';host.after(d);d.querySelector('.y').onclick=fn;d.querySelector('.n').onclick=()=>{d.remove();host.style.display='';};};}
 
 function recSheet(id){const rt=cur(),r=rt.recs.find(x=>x.id===id);if(!r)return;const c=compute(rt,known()),o=c.rows.find(x=>x.id===id),isBS=r.kind==='BS',last=rt.recs[rt.recs.length-1]===r;
   const used=!isBS&&rt.recs.some(x=>x.kind==='BS'&&x.ref===r.id),canDel=isBS?last:!used;
@@ -251,29 +263,43 @@ function recSheet(id){const rt=cur(),r=rt.recs.find(x=>x.id===id);if(!r)return;c
    '<div class="grid2" style="margin-top:8px"><div><div class="lbl">名稱</div><input id="e_nm" value="'+esc(r.name||'')+'"></div><div><div class="lbl">設計高程</div><input id="e_ds" inputmode="decimal" value="'+(r.design!=null?r.design:'')+'"></div></div><div class="lbl" style="margin-top:8px">備註</div><textarea id="e_nt" rows="2" placeholder="例如：紅漆、電桿旁">'+esc(r.note||'')+'</textarea>')+
    '<div class="thumbs" id="e_th" style="margin-top:10px"></div><div class="tools"><button id="e_ph">加照片</button>'+(isBS?'':'<button id="e_kn">存成已知點</button>')+(canDel?'<button id="e_del" class="danger">刪除</button>':'')+'</div>'+
    '<div id="e_msg">'+(used?'<div class="l2" style="color:var(--mut);margin-top:6px">這點被拿來當後視，不能刪，可以改讀尺</div>':'')+'</div><button class="save" id="e_ok">完成</button>');
-  drawThumbs($('e_th'),r.ph||[],i=>{r.ph.splice(i,1);save(rt.id);recSheet(id);renderList();});
+  drawThumbs($('e_th'),r.ph||[],i=>{r.ph.splice(i,1);save(rt.id);recSheet(id);render(1);});
   $('e_ph').onclick=()=>pickPhoto(r,true);
   if($('e_kn'))$('e_kn').onclick=()=>{const n=($('e_nm').value.trim())||f3(o.elev),ks=known(),ex=ks.find(k=>k.name===n);if(ex)ex.elev=o.elev;else ks.push({name:n,elev:o.elev});save();$('e_msg').innerHTML='<div class="msg g">已存成已知點 '+esc(n)+' = '+f3(o.elev)+'</div>';};
-  if($('e_del'))twice($('e_del'),'再按一次刪除',()=>{rt.recs.splice(rt.recs.indexOf(r),1);save(rt.id);closeSheet();render();});
+  if($('e_del'))askDel($('e_del'),isBS?'這一站':'這一點',()=>{rt.recs.splice(rt.recs.indexOf(r),1);save(rt.id);closeSheet();render(1);});
   $('e_ok').onclick=()=>{const v=parseRead($('e_v').value).v;if(!isFinite(v)||checkRead(v)){$('e_msg').innerHTML='<div class="msg e">讀尺不對</div>';return;}
     r.v=v;if(isBS){if($('e_el')){const e=+$('e_el').value;if(isFinite(e))r.elev=r3(e);}}else{r.name=$('e_nm').value.trim();r.note=$('e_nt').value.trim();const ds=parseFloat($('e_ds').value);if(isFinite(ds))r.design=r3(ds);else delete r.design;}
-    save(rt.id);closeSheet();render();};}
+    save(rt.id);closeSheet();render(1);};}
 
-function menuSheet(){const a=area(),days=S.routes.filter(r=>r.area===S.area).map(r=>r.date).sort().reverse(),td=ymd(Date.now());if(!days.includes(td))days.unshift(td);
-  openSheet('<h2>工區</h2>'+S.areas.map(x=>'<button class="pick'+(x.id===S.area?' cur':'')+'" data-a="'+x.id+'"><span>'+esc(x.name)+'</span><small>'+S.routes.filter(r=>r.area===x.id).length+' 天</small></button>').join('')+
-   '<div class="row" style="margin-top:8px"><input id="an" placeholder="新工區名稱"><button id="aadd" style="white-space:nowrap">新增</button></div>'+
-   '<h3>'+esc(a.name)+' 的日期</h3><div class="chips">'+days.map(d=>'<button data-d="'+d+'" class="'+(d===day?'on':'')+'">'+(d===td?'今天 ':'')+md(d)+'</button>').join('')+'</div>'+
-   (a.known.length?'<h3>已知點（按一下刪除）</h3><div class="chips">'+a.known.map((k,i)=>'<button data-kd="'+i+'">'+esc(k.name)+(k.name===f3(k.elev)?'':' '+f3(k.elev))+'</button>').join('')+'</div>':'')+
-   '<h3>備份（紀錄只存在這支手機）</h3><div class="tools"><button id="m_ex">匯出備份</button><button id="m_im">匯入備份</button></div><div id="x_msg"><div class="l2" style="color:var(--mut);margin-top:6px">'+(S.exported?'上次匯出 '+new Date(S.exported).toLocaleDateString('zh-TW'):'還沒匯出過')+'</div></div>'+
-   '<h3>其他</h3><div class="tools"><button id="m_ren">工區改名</button><button id="m_tol">閉合容許 '+S.tol.toFixed(3)+'</button>'+(cur()?'<button id="m_del" class="danger">刪除這天</button>':'')+'</div>');
-  const sw=()=>{pend=null;picking=false;save();closeSheet();render();};
-  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{S.area=b.dataset.a;day=td;sw();});
-  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{day=b.dataset.d;sw();});
-  document.querySelectorAll('[data-kd]').forEach(b=>twice(b,'再按一次刪除',()=>{a.known.splice(+b.dataset.kd,1);save();menuSheet();render();}));
-  $('aadd').onclick=()=>{const n=$('an').value.trim();if(!n)return;const x={id:uid(),name:n,known:[]};S.areas.push(x);S.area=x.id;day=td;sw();};
-  $('m_ren').onclick=()=>{openSheet('<h2>工區名稱</h2><input id="n_v" value="'+esc(a.name)+'"><button class="save" id="n_ok">完成</button>');$('n_ok').onclick=()=>{a.name=$('n_v').value.trim()||a.name;save();closeSheet();render();};};
-  $('m_tol').onclick=()=>{openSheet('<h2>閉合差容許值（m）</h2><input id="t_v" inputmode="decimal" value="'+S.tol+'"><button class="save" id="t_ok">完成</button>');$('t_ok').onclick=()=>{const v=+$('t_v').value;if(v>0&&v<1){S.tol=v;save();}closeSheet();render();};};
-  if($('m_del'))twice($('m_del'),'再按一次刪除 '+md(day),()=>{const r=cur();S.routes=S.routes.filter(x=>x!==r);pend=null;picking=false;save(r.id);closeSheet();render();});
+function areaSheet(){const a=area();
+  openSheet('<h2>工區</h2>'+S.areas.map(x=>'<div class="li"><button class="pick'+(x.id===S.area?' cur':'')+'" data-a="'+x.id+'"><span>'+esc(x.name)+'</span><small>'+S.routes.filter(r=>r.area===x.id).length+' 條測線</small></button><button class="del" data-ad="'+x.id+'">刪除</button></div>').join('')+
+   '<button class="add" id="aadd">＋ 新增工區</button><div id="aform"></div>'+
+   '<h3>'+esc(a.name)+' 的已知點（只有這個工區用）</h3>'+a.known.map((k,i)=>'<div class="li"><div class="pick" style="border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card)"><span>'+esc(k.name)+'</span><b>'+f3(k.elev)+'</b></div><button class="del" data-kd="'+i+'">刪除</button></div>').join('')+
+   '<button class="add" id="kadd">＋ 新增已知點</button><div id="kform"></div>'+
+   '<div class="tools"><button id="aren">「'+esc(a.name)+'」改名</button><button id="px">關閉</button></div>');
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{S.area=b.dataset.a;S.cur=null;pend=null;closeTo='';fix();save();closeSheet();render();});
+  document.querySelectorAll('[data-ad]').forEach(b=>{const x=S.areas.find(y=>y.id===b.dataset.ad),n=S.routes.filter(r=>r.area===x.id).length;askDel(b,'工區「'+x.name+'」'+(n?'和裡面 '+n+' 條測線':''),()=>{S.routes.filter(r=>r.area===x.id).forEach(r=>dirty.add(r.id));S.routes=S.routes.filter(r=>r.area!==x.id);S.areas=S.areas.filter(y=>y!==x);pend=null;closeTo='';fix();save();areaSheet();render();});});
+  document.querySelectorAll('[data-kd]').forEach(b=>askDel(b,'已知點 '+a.known[+b.dataset.kd].name,()=>{a.known.splice(+b.dataset.kd,1);save();areaSheet();render(1);}));
+  $('aadd').onclick=()=>{$('aform').innerHTML='<div class="row" style="margin-top:8px"><input id="an" placeholder="工區名稱"><button id="aok" style="white-space:nowrap">加入</button></div>';$('an').focus();
+    const ok=()=>{const n=$('an').value.trim();if(!n)return;const x={id:uid(),name:n,known:[]};S.areas.push(x);S.area=x.id;S.cur=null;pend=null;closeTo='';save();closeSheet();render();};$('aok').onclick=ok;$('an').onkeydown=e=>{if(e.key==='Enter')ok();};};
+  $('kadd').onclick=()=>knownForm($('kform'),()=>{areaSheet();});
+  $('aren').onclick=()=>{openSheet('<h2>工區名稱</h2><input id="n_v" value="'+esc(a.name)+'"><button class="save" id="n_ok">完成</button>');$('n_ok').onclick=()=>{a.name=$('n_v').value.trim()||a.name;save();closeSheet();render(1);};};
+  $('px').onclick=closeSheet;}
+
+function routeSheet(){const rs=S.routes.filter(r=>r.area===S.area).slice().reverse();let h='<h2>'+esc(area().name)+' 的測線</h2><button class="add" id="radd" style="margin-top:0">＋ 新增測線</button>',d='';
+  rs.forEach(r=>{if(r.date!==d){d=r.date;h+='<h3>'+(d===today()?'今天 ':'')+md(d)+'</h3>';}h+='<div class="li"><button class="pick'+(r.id===S.cur?' cur':'')+'" data-r="'+r.id+'"><span>'+esc(r.name)+'</span><small>'+r.recs.filter(x=>x.kind==='P').length+' 點</small></button><button class="del" data-rd="'+r.id+'">刪除</button></div>';});
+  openSheet(h+(cur()?'<div class="tools"><button id="rren">「'+esc(cur().name)+'」改名</button><button id="px">關閉</button></div>':'<div class="tools"><button id="px">關閉</button></div>'));
+  $('radd').onclick=()=>{newRoute();closeSheet();render();pickSheet();};$('px').onclick=closeSheet;
+  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.cur=b.dataset.r;pend=null;closeTo='';save();closeSheet();render();});
+  document.querySelectorAll('[data-rd]').forEach(b=>{const r=S.routes.find(x=>x.id===b.dataset.rd);askDel(b,md(r.date)+' '+r.name,()=>{S.routes=S.routes.filter(x=>x!==r);if(S.cur===r.id){S.cur=null;pend=null;closeTo='';}fix();save(r.id);routeSheet();render();});});
+  if($('rren'))$('rren').onclick=()=>{const r=cur();openSheet('<h2>測線名稱</h2><input id="n_v" value="'+esc(r.name)+'"><button class="save" id="n_ok">完成</button>');$('n_ok').onclick=()=>{r.name=$('n_v').value.trim()||r.name;save(r.id);closeSheet();render(1);};};}
+
+function moreSheet(){const has=cur()&&cur().recs.length;
+  openSheet('<h2>更多</h2>'+(has?'<div class="tools" style="margin-top:0"><button id="m_tb">紀錄表</button><button id="m_sl">坡度</button></div>':'')+
+   '<div class="tools"><button id="m_tol">閉合容許 '+S.tol.toFixed(3)+' m</button></div>'+
+   '<h3>備份</h3><div class="l2" style="color:var(--mut)">'+esc(cloudTxt)+'。'+(S.exported?'上次匯出 '+new Date(S.exported).toLocaleDateString('zh-TW'):'還沒匯出過')+'</div><div id="x_msg"></div><div class="tools"><button id="m_ex">匯出備份</button><button id="m_im">匯入備份</button></div><div class="tools"><button id="px">關閉</button></div>');
+  if(has){$('m_tb').onclick=tableSheet;$('m_sl').onclick=slopeSheet;}$('px').onclick=closeSheet;
+  $('m_tol').onclick=()=>{openSheet('<h2>閉合差容許值（m）</h2><input id="t_v" inputmode="decimal" value="'+S.tol+'"><button class="save" id="t_ok">完成</button>');$('t_ok').onclick=()=>{const v=+$('t_v').value;if(v>0&&v<1){S.tol=v;save();}closeSheet();render(1);};};
   const xm=(t,e)=>{const el=$('x_msg');if(el){el.innerHTML='<div class="msg '+(e?'e':'w')+'"></div>';el.firstChild.textContent=t;}};
   $('m_ex').onclick=()=>exportAll(xm);$('m_im').onclick=()=>{$('imp').value='';$('imp').onchange=e=>{if(e.target.files[0])importFile(e.target.files[0],xm);};$('imp').click();};}
 
@@ -300,36 +326,40 @@ const b64=b=>new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.resul
 async function exportAll(msg){msg('整理中…');const photos={};let miss=0;
   for(const rt of S.routes)for(const r of rt.recs)for(const p of r.ph||[]){let b=await tx('ph',s=>s.get(p.id));if(!b&&p.url){try{b=await (await fetch(p.url)).blob();}catch(e){}}const d=b&&await b64(b);if(d)photos[p.id]=d;else miss++;}
   const name='水準測量備份_'+ymd(Date.now()).replace(/-/g,'')+'.json';
-  try{await saveFile(name,JSON.stringify({app:'leveling',v:2,S,photos}),'application/json');S.exported=Date.now();saveLocal();msg('已匯出 '+S.routes.length+' 天的紀錄、'+Object.keys(photos).length+' 張照片'+(miss?'（'+miss+' 張照片讀不到）':''));}catch(e){msg('沒有匯出成功',1);}}
+  try{await saveFile(name,JSON.stringify({app:'leveling',v:3,S,photos}),'application/json');S.exported=Date.now();saveLocal();msg('已匯出 '+S.routes.length+' 條測線、'+Object.keys(photos).length+' 張照片'+(miss?'（'+miss+' 張照片讀不到）':''));}catch(e){msg('沒有匯出成功',1);}}
 async function importFile(f,msg){try{const o=JSON.parse(await f.text());if(o.app!=='leveling'||!o.S||!Array.isArray(o.S.routes))throw 0;const I=migrate(o.S),idm={};let n=0;
   for(const a of I.areas||[]){let x=S.areas.find(y=>y.name===a.name);if(!x){x={id:uid(),name:a.name,known:[]};S.areas.push(x);}idm[a.id]=x.id;for(const k of a.known||[])if(k&&k.name&&isFinite(k.elev)&&!x.known.find(y=>y.name===k.name))x.known.push({name:String(k.name),elev:+k.elev});}
-  for(const r of I.routes){if(!r||!Array.isArray(r.recs)||!idm[r.area])continue;r.area=idm[r.area];const ex=S.routes.find(x=>x.id===r.id)||S.routes.find(x=>x.area===r.area&&x.date===r.date);
+  for(const r of I.routes){if(!r||!Array.isArray(r.recs)||!idm[r.area])continue;r.area=idm[r.area];const ex=S.routes.find(x=>x.id===r.id);
     if(ex){const have=new Set(ex.recs.map(x=>x.id));ex.recs=ex.recs.concat(r.recs.filter(x=>!have.has(x.id)));dirty.add(ex.id);}else{S.routes.push(r);dirty.add(r.id);}n++;}
   for(const id in o.photos||{}){try{const b=await (await fetch(o.photos[id])).blob();await tx('ph',s=>s.put(b,id));delete urlCache[id];}catch(e){}}
-  save();render();msg('匯入完成：'+n+' 天的紀錄');}catch(e){msg('這不是備份檔，沒有匯入',1);}}
+  fix();save();render();msg('匯入完成：'+n+' 條測線');}catch(e){msg('這不是備份檔，沒有匯入',1);}}
 
 function tableRows(rt){return compute(rt,known()).rows.map(r=>r.kind==='BS'?{st:r.st,nm:r.bname&&r.bname!==f3(r.base)?'後視 '+r.bname:'後視',v:r.v,HI:r.HI,elev:r.base,f:'高程 '+f3(r.base)+' ＋ 尺高 '+f3(r.v)+' ＝ 機器高 '+f3(r.HI),t:r.t,bs:1}:
   {st:r.st,nm:'#'+r.no+(r.name?' '+r.name:''),v:r.v,HI:null,elev:r.elev,f:'機器高 '+f3(r.HI)+' − 尺高 '+f3(r.v)+' ＝ '+f3(r.elev),t:r.t,note:r.note,cut:r.cut,close:r.close,design:r.design});}
-function bookCSV(rt){const q=x=>'"'+String(x??'').replace(/"/g,'""')+'"',L=[['工區',area().name],['日期',rt.date],[],['站','名稱','尺高','機器高','高程','算式','設計高','挖(+)/填(-)','閉合差','備註','時間']];
+function bookCSV(rt){const q=x=>'"'+String(x??'').replace(/"/g,'""')+'"',L=[['工區',area().name],['日期',rt.date],['測線',rt.name],[],['站','名稱','尺高','機器高','高程','算式','設計高','挖(+)/填(-)','閉合差','備註','時間']];
   tableRows(rt).forEach(r=>L.push([r.st,r.nm,f3(r.v),r.HI!=null?f3(r.HI):'',f3(r.elev),r.f,r.design??'',r.cut??'',r.close??'',r.note||'',hm(r.t)]));
   (rt.slopes||[]).forEach((x,i)=>{if(!i)L.push([],['坡度','區間','距離','高差','每公尺(cm)','坡度%','1:n','算式']);L.push(['',x.a+'→'+x.b+(x.ka?' ('+x.ka+'→'+x.kb+')':''),x.d,f3(x.dh),(x.down?'降 ':'升 ')+Math.abs(x.cm).toFixed(1),x.pct.toFixed(2),x.n??'',f3(x.hb)+'−'+f3(x.ha)+'='+sg(x.dh)+'；÷'+x.d+'='+x.pct.toFixed(2)+'%']);});
   return '﻿'+L.map(r=>r.map(q).join(',')).join('\r\n');}
 function tableSheet(){const rt=cur();if(!rt)return;const td=(x,c)=>'<td'+(c?' class="'+c+'"':'')+'>'+x+'</td>';
-  openSheet('<h2>紀錄表　'+esc(area().name)+' '+md(rt.date)+'</h2><div class="scroll"><table class="bk"><thead><tr><th>站</th><th style="text-align:left">名稱</th><th>尺高</th><th>機器高</th><th>高程</th><th style="text-align:left">算式</th><th>挖／填</th><th style="text-align:left">備註</th><th>時間</th></tr></thead><tbody>'+
+  openSheet('<h2>紀錄表　'+esc(area().name)+' '+md(rt.date)+' '+esc(rt.name)+'</h2><div class="scroll"><table class="bk"><thead><tr><th>站</th><th style="text-align:left">名稱</th><th>尺高</th><th>機器高</th><th>高程</th><th style="text-align:left">算式</th><th>挖／填</th><th style="text-align:left">備註</th><th>時間</th></tr></thead><tbody>'+
    tableRows(rt).map(r=>'<tr class="'+(r.bs?'st':'')+'">'+td(r.st)+td(esc(r.nm),'t')+td(f3(r.v))+td(r.HI!=null?'<b>'+f3(r.HI)+'</b>':'')+td('<b>'+f3(r.elev)+'</b>'+(r.close!=null?'<br><span class="tag '+(Math.abs(r.close)>S.tol?'bad':'okc')+'">閉合差 '+sg(r.close)+'</span>':''))+td(esc(r.f),'f')+td(r.cut!=null?(r.cut>0?'挖 '+r.cut.toFixed(3):r.cut<0?'填 '+(-r.cut).toFixed(3):'0'):'')+td(esc(r.note||''),'t')+td(hm(r.t))+'</tr>').join('')+'</tbody></table></div>'+
    ((rt.slopes||[]).length?'<h3>坡度</h3><div class="scroll" style="margin-top:6px"><table class="bk"><thead><tr><th style="text-align:left">區間</th><th>距離</th><th>高差</th><th>每公尺</th><th>坡度</th><th style="text-align:left">算式</th><th></th></tr></thead><tbody>'+rt.slopes.map((x,i)=>'<tr>'+td(esc(x.a)+' → '+esc(x.b)+(x.ka?'<br>'+esc(x.ka)+' → '+esc(x.kb):''),'t')+td(x.d+' m')+td(sg(x.dh))+td('<b>'+(x.down?'降 ':'升 ')+Math.abs(x.cm).toFixed(1)+' cm</b>')+td(Math.abs(x.pct).toFixed(2)+'%'+(x.n?'<br>1:'+x.n:''))+td(f3(x.hb)+' − '+f3(x.ha)+' ＝ '+sg(x.dh)+'；'+sg(x.dh)+' ÷ '+x.d+' ＝ '+x.pct.toFixed(2)+'%','f')+'<td><button data-sd="'+i+'" style="min-height:32px">刪</button></td></tr>').join('')+'</tbody></table></div>':'')+
    '<div class="tools"><button id="b_dl">下載 Excel</button><button id="b_cp">複製</button><button id="b_x">關閉</button></div><div id="b_msg"></div>');
   $('b_x').onclick=closeSheet;
-  document.querySelectorAll('[data-sd]').forEach(b=>twice(b,'確定刪',()=>{rt.slopes.splice(+b.dataset.sd,1);save(rt.id);tableSheet();}));
+  document.querySelectorAll('[data-sd]').forEach(b=>b.onclick=()=>{rt.slopes.splice(+b.dataset.sd,1);save(rt.id);tableSheet();});
   $('b_cp').onclick=async()=>{try{await navigator.clipboard.writeText(bookCSV(rt).slice(1));$('b_msg').innerHTML='<div class="msg w">已複製，可貼到 LINE 或 Excel</div>';}catch(e){$('b_msg').innerHTML='<div class="msg e">這裡不能複製</div>';}};
-  $('b_dl').onclick=async()=>{try{await saveFile('水準紀錄_'+area().name.replace(/[\\/:*?"<>|\s]+/g,'_')+'_'+rt.date+'.csv',bookCSV(rt),'text/csv');}catch(e){$('b_msg').innerHTML='<div class="msg e">沒有下載，可改用「複製」</div>';}};}
+  $('b_dl').onclick=async()=>{try{await saveFile('水準紀錄_'+area().name.replace(/[\\/:*?"<>|\s]+/g,'_')+'_'+rt.date+'_'+rt.name.replace(/[\\/:*?"<>|\s]+/g,'_')+'.csv',bookCSV(rt),'text/csv');}catch(e){$('b_msg').innerHTML='<div class="msg e">沒有下載，可改用「複製」</div>';}};}
 
-$('menuBtn').onclick=menuSheet;$('rtBtn').onclick=menuSheet;
+$('arBtn').onclick=areaSheet;$('rtBtn').onclick=routeSheet;$('moreBtn').onclick=moreSheet;
+$('addBtn').onclick=()=>{newRoute();render();pickSheet();};
+/* 鍵盤跳出來時，把整個畫面縮到鍵盤上方，紀錄和讀尺都看得到 */
+const vv=window.visualViewport,fit=()=>{const a=$('app');a.style.height=(vv?vv.height:innerHeight)+'px';a.style.top=(vv?vv.offsetTop:0)+'px';const L=$('list');L.scrollTop=L.scrollHeight;};
+if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);}window.addEventListener('resize',fit);
 
 /* ---------- 啟動 ---------- */
 (async()=>{idb=await openIDB();let j=await tx('kv',s=>s.get('S'));if(!j)try{j=localStorage.getItem('lv621');}catch(e){}
-  if(j)try{const o=JSON.parse(j);if(o.ver!==2){tx('kv',s=>s.put(j,'S_v1'));S=migrate(o);S.routes.forEach(r=>dirty.add(r.id));fix();saveLocal();}else S=Object.assign(S,o);}catch(e){}
-  fix();render();initCloud();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
+  if(j)try{const o=JSON.parse(j);if(o.ver!==3){tx('kv',s=>s.put(j,'S_v'+(o.ver||1)));S=migrate(o);S.routes.forEach(r=>dirty.add(r.id));fix();saveLocal();}else S=Object.assign(S,o);}catch(e){}
+  fix();fit();render();initCloud();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
   try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}})();
 }
 </script></body></html>
