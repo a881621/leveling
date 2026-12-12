@@ -51,7 +51,7 @@ input,textarea,select{width:100%;min-height:44px;font-size:17px;padding:10px 12p
 .pick b{font-size:20px}.pick small{color:var(--mut);font-size:14px}
 .thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.thumbs:empty{display:none}
 .thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
-.stg{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:12px;overflow:hidden}
+.stg{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:6px 12px 12px 6px;margin-top:12px;overflow:hidden}
 .rec{display:flex;padding:6px 10px;cursor:pointer;border-top:1px solid var(--line)}
 .rec.bs{border-top:0;background:#16181d}
 .sum{flex:none}
@@ -62,7 +62,7 @@ input,textarea,select{width:100%;min-height:44px;font-size:17px;padding:10px 12p
 .sum .rp{color:var(--mut);font-weight:400}.sum .rp span{font-size:15px}.sum .rp b{font-weight:400}
 .sum .res,.sum .res b{font-weight:800}
 .side{flex:1;min-width:0;padding-left:12px;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:2px;text-align:right;font-size:14px;color:var(--mut)}
-.side .st{font-size:14px}.side .nm{font-weight:700;font-size:16px;color:var(--ink);overflow-wrap:anywhere}.side .note{overflow-wrap:anywhere}
+.sum .st{font-size:14px;font-weight:700;color:var(--c)}.side .nm{font-weight:700;font-size:16px;color:var(--ink);overflow-wrap:anywhere}.side .note{overflow-wrap:anywhere}
 .side .thumbs{margin:0;justify-content:flex-end}.side .thumbs img{width:44px;height:44px}.side .tag{margin:0}.side .tm{font-size:13px}
 .rec .cam{min-height:34px;font-size:14px;padding:0 10px}
 .tag{display:inline-block;font-size:14px;font-weight:700;border-radius:6px;padding:1px 7px;margin:4px 6px 0 0}
@@ -258,14 +258,14 @@ $('file').onchange=async e=>{const fs=[...e.target.files],tgt=photoTarget,rt=cur
 
 function renderList(){const rt=cur(),L=$('list');if(!rt){L.innerHTML='<div class="empty">按右上角「＋」新增測線</div>';return;}
   const c=compute(rt,known());if(!c.rows.length){L.innerHTML='<div class="empty">'+esc(area().name)+'　'+md(rt.date)+' '+esc(rt.name)+'<br>還沒有紀錄</div>';return;}
-  let h='',open=false,first=false;
+  let h='',open=false,first=false;const COL=['#ffcf33','#5fb4ff','#5fe08c','#ff8f6b','#c79bff','#4fd6c8'];
   const R=(cl,l,sg,v)=>'<div class="r'+(cl?' '+cl:'')+'"><span>'+l+'</span><span>'+sg+'</span><b>'+v+'</b></div>';
   c.rows.forEach(r=>{
     if(r.kind==='BS'){if(open)h+='</div>';open=true;first=true;const src=r.ref&&c.el[r.ref],nm=src?(src.name||''):(r.bname&&r.bname!==f3(r.base)?r.bname:'');
-      h+='<div class="stg"><div class="rec bs" data-id="'+r.id+'"><div class="sum">'+R('',src?'#'+src.no:'高程','',f3(r.base))+R('','尺高','＋',f3(r.v))+'<hr>'+R('hi','機器高','',f3(r.HI))+'</div><div class="side"><div class="st">第 '+r.st+' 站</div>'+(nm?'<div class="nm">'+esc(nm)+'</div>':'')+'<div class="thumbs" data-th="'+r.id+'"></div><div class="tm">'+hm(r.t)+'</div></div></div>';return;}
+      h+='<div class="stg" style="--c:'+COL[(r.st-1)%COL.length]+'"><div class="rec bs" data-id="'+r.id+'"><div class="sum"><div class="st">第 '+r.st+' 站</div>'+R('',src?''+src.no:'高程','',f3(r.base))+R('','尺高','＋',f3(r.v))+'<hr>'+R('hi','機器高','',f3(r.HI))+'</div><div class="side">'+(nm?'<div class="nm">'+esc(nm)+'</div>':'')+'<div class="thumbs" data-th="'+r.id+'"></div><div class="tm">'+hm(r.t)+'</div></div></div>';return;}
     let tags='';if(r.cut!=null)tags+='<span class="tag '+(r.cut>0?'cut':'fill')+'">'+(r.cut>0?'挖 '+r.cut.toFixed(3):r.cut<0?'填 '+(-r.cut).toFixed(3):'＝設計')+'</span>';
     if(r.close!=null)tags+='<span class="tag '+(Math.abs(r.close)>S.tol?'bad':'okc')+'">閉合差 '+sg(r.close)+'</span>';
-    h+='<div class="rec" data-id="'+r.id+'"><div class="sum">'+(first?'':R('rp','機器高','',f3(r.HI)))+R('','讀尺','−',f3(r.v))+'<hr>'+R('res','#'+r.no,'',f3(r.elev))+'</div><div class="side">'+(r.name?'<div class="nm">'+esc(r.name)+'</div>':'')+(r.note?'<div class="note">'+esc(r.note)+'</div>':'')+tags+'<div class="thumbs" data-th="'+r.id+'"></div><div class="tm">'+hm(r.t)+'</div></div></div>';first=false;});
+    h+='<div class="rec" data-id="'+r.id+'"><div class="sum">'+(first?'':R('rp','機器高','',f3(r.HI)))+R('','讀尺','−',f3(r.v))+'<hr>'+R('res',''+r.no,'',f3(r.elev))+'</div><div class="side">'+(r.name?'<div class="nm">'+esc(r.name)+'</div>':'')+(r.note?'<div class="note">'+esc(r.note)+'</div>':'')+tags+'<div class="thumbs" data-th="'+r.id+'"></div><div class="tm">'+hm(r.t)+'</div></div></div>';first=false;});
   L.innerHTML=h+(open?'</div>':'');
   L.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>recSheet(b.dataset.id));
   L.querySelectorAll('[data-cam]').forEach(b=>b.onclick=e=>{e.stopPropagation();pickPhoto(rt.recs.find(x=>x.id===b.dataset.cam),false);});
