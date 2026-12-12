@@ -60,6 +60,7 @@ input,textarea,select{width:100%;min-height:44px;font-size:17px;padding:10px 12p
 .rec.bs{background:#16181d;border:1px solid var(--c)}
 .sth{display:flex;gap:8px;align-items:baseline;font-size:15px;color:var(--mut)}.sth b{color:var(--c);font-size:17px}.sth span:nth-child(2){flex:1}.sth em{font-style:normal;font-weight:700}
 .vs{display:grid;grid-template-columns:4.2em 1.4em auto;justify-content:start;column-gap:4px;align-items:baseline;font-size:17px;line-height:1.3;margin-top:2px}.vs b{text-align:right;font-weight:700;min-width:5.2em}.vs i{grid-column:1/-1;border-top:2px solid #e4e4e4;margin:2px 0}.vs .k{color:#ffcf33;font-weight:800;font-family:"Songti TC","Noto Serif TC","PMingLiU",serif}
+.lkn{text-decoration:none;color:var(--c);border:2px solid var(--c);border-radius:8px;padding:0 6px;margin-right:-8px}.el .lkn{margin:0}
 .tag.lk{background:transparent;border:1px solid}
 .rec .cam{min-height:34px;font-size:14px;padding:0 10px}
 .tag{display:inline-block;font-size:14px;font-weight:700;border-radius:6px;padding:1px 7px;margin:4px 6px 0 0}
@@ -260,12 +261,12 @@ function renderList(){const rt=cur(),L=$('list');if(!rt){L.innerHTML='<div class
   let h='',open=false;
   c.rows.forEach(r=>{
     if(r.kind==='BS'){if(open)h+='</div>';open=true;const src=r.ref&&c.el[r.ref];
-      h+='<div class="stg" style="--c:'+col(r.st)+'"><div class="rec bs" data-id="'+r.id+'"><div class="sth"><b>第 '+r.st+' 站</b><span>'+(src?'後視 <em style="color:'+col(src.st)+'">第 '+src.st+' 站的 #'+src.no+(src.name?' '+esc(src.name):'')+'</em>':(r.bname&&r.bname!==f3(r.base)?'後視 '+esc(r.bname):''))+'</span><span>'+hm(r.t)+'</span></div>'+
-        '<div class="vs"><span>高程</span><span></span><b>'+f3(r.base)+'</b><span>尺高</span><span>＋</span><b>'+f3(r.v)+'</b><i></i><span class="k">機器高</span><span></span><b class="k">'+f3(r.HI)+'</b></div><div class="thumbs" data-th="'+r.id+'"></div></div>';return;}
+      h+='<div class="stg" style="--c:'+col(r.st)+'"><div class="rec bs" data-id="'+r.id+'"><div class="sth"><b>第 '+r.st+' 站</b><span>'+(src?'接 第 '+src.st+' 站的 #'+src.no+(src.name?' '+esc(src.name):''):(r.bname&&r.bname!==f3(r.base)?'後視 '+esc(r.bname):''))+'</span><span>'+hm(r.t)+'</span></div>'+
+        '<div class="vs"><span>高程</span><span></span><b>'+(src?'<u class="lkn">'+f3(r.base)+'</u>':f3(r.base))+'</b><span>尺高</span><span>＋</span><b>'+f3(r.v)+'</b><i></i><span class="k">機器高</span><span></span><b class="k">'+f3(r.HI)+'</b></div><div class="thumbs" data-th="'+r.id+'"></div></div>';return;}
     let tags='';if(r.cut!=null)tags+='<span class="tag '+(r.cut>0?'cut':'fill')+'">'+(r.cut>0?'挖 '+r.cut.toFixed(3):r.cut<0?'填 '+(-r.cut).toFixed(3):'＝設計')+'</span>';
     if(r.close!=null)tags+='<span class="tag '+(Math.abs(r.close)>S.tol?'bad':'okc')+'">閉合差 '+sg(r.close)+'</span>';
     (nx[r.id]||[]).forEach(k=>{tags+='<span class="tag lk" style="border-color:'+col(k)+';color:'+col(k)+'">↓ 第 '+k+' 站從這點接</span>';});
-    h+='<div class="rec" data-id="'+r.id+'"><div class="l1"><span class="el"><span class="no">#'+r.no+'</span> '+f3(r.elev)+'</span><span class="row">'+(r.name?'<span class="nm">'+esc(r.name)+'</span>':'')+'<button class="cam" data-cam="'+r.id+'">照片</button></span></div><div class="l2">機器高 '+f3(r.HI)+' − 尺高 '+f3(r.v)+' · '+hm(r.t)+'</div>'+(tags?'<div>'+tags+'</div>':'')+(r.note?'<div class="note">'+esc(r.note)+'</div>':'')+'<div class="thumbs" data-th="'+r.id+'"></div></div>';});
+    h+='<div class="rec" data-id="'+r.id+'"><div class="l1"><span class="el"><span class="no">#'+r.no+'</span> '+(nx[r.id]?'<u class="lkn" style="--c:'+col(nx[r.id][0])+'">'+f3(r.elev)+'</u>':f3(r.elev))+'</span><span class="row">'+(r.name?'<span class="nm">'+esc(r.name)+'</span>':'')+'<button class="cam" data-cam="'+r.id+'">照片</button></span></div><div class="l2">機器高 '+f3(r.HI)+' − 尺高 '+f3(r.v)+' · '+hm(r.t)+'</div>'+(tags?'<div>'+tags+'</div>':'')+(r.note?'<div class="note">'+esc(r.note)+'</div>':'')+'<div class="thumbs" data-th="'+r.id+'"></div></div>';});
   L.innerHTML=h+(open?'</div>':'');
   L.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>recSheet(b.dataset.id));
   L.querySelectorAll('[data-cam]').forEach(b=>b.onclick=e=>{e.stopPropagation();pickPhoto(rt.recs.find(x=>x.id===b.dataset.cam),false);});
